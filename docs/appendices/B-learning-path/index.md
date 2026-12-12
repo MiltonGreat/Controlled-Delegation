@@ -12,7 +12,7 @@ Each notebook entry identifies what the notebook does, which method steps it dem
 
 ---
 
-## C.1 How to Use This Appendix
+## B.1 How to Use This Appendix
 
 You do not need to read both paths at once.
 
@@ -26,7 +26,7 @@ As you work through a path, keep three questions in mind:
 
 The notebooks are not simply a sequence of calculations. They are part of a documented process in which decisions and outputs should be traceable.
 
-## C.2 Fannie Mae Learning Path
+## B.2 Fannie Mae Learning Path
 
 The Fannie Mae project demonstrates the development-side application of the method. Its six notebooks follow the work from data preparation through calibration, stress testing, and reporting.
 
@@ -153,7 +153,7 @@ Step 8.
 
 [Complete this section after reviewing all six notebooks. Draw together the lessons from the individual “What to notice” entries. The purpose is to identify the practices that recur across the development lifecycle, not simply to repeat the notebook descriptions.]
 
-## C.3 Lending Club Learning Path
+## B.3 Lending Club Learning Path
 
 The Lending Club project demonstrates the validation-side application of the method. Its five notebooks separate model development from independent validation and make the distinction between the builder's work and the challenger's verdict explicit.
 
@@ -265,7 +265,7 @@ Step 8.
 
 [Complete this section after reviewing all five notebooks. Draw together the lessons from the individual “What to notice” entries. Pay particular attention to the separation of development and validation, pre-registration, the treatment of findings, and the ownership of the validation opinion.]
 
-## C.4 The Cross-Cutting Lessons (Both Projects)
+## B.4 The Cross-Cutting Lessons (Both Projects)
 
 [Complete this section after the Fannie Mae and Lending Club cross-cutting sections have been finalized. Draw out the lessons that readers should carry into their own projects.]
 
