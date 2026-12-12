@@ -1,6 +1,6 @@
-# Appendix D — Regulatory Frameworks
+# Appendix C — Regulatory Frameworks
 
-## D.1 How to Use This Appendix
+## C.1 How to Use This Appendix
 
 This appendix explains how the Controlled Delegation method connects to five frameworks a GRC analyst working in AI governance or credit model risk may encounter:
 
@@ -16,7 +16,7 @@ This appendix is not a compliance mapping. It does not claim that following Cont
 
 A formal compliance assessment requires the applicable framework's full requirements, the institution's policies and procedures, and evidence that the relevant controls are operating effectively. This appendix is a starting point for that work, not a substitute for it.
 
-## D.2 EU AI Act
+## C.2 EU AI Act
 
 ### What it is
 
@@ -55,7 +55,7 @@ Controlled Delegation is not a complete EU AI Act compliance programme. It does 
 
 The method can help produce project-level evidence, but the organization remains responsible for determining and meeting its legal obligations.
 
-## D.3 ISO/IEC 42001
+## C.3 ISO/IEC 42001
 
 ### What it is
 
@@ -97,7 +97,7 @@ It does not independently establish:
 
 An institution may use project evidence produced through the method as an input to its AIMS. It cannot use the method as a replacement for ISO/IEC 42001 implementation or certification activities.
 
-## D.4 FINOS AI Governance Framework
+## C.4 FINOS AI Governance Framework
 
 ### What it is
 
@@ -133,7 +133,7 @@ In particular, it does not provide a complete third-party risk management proces
 
 These activities require additional governance artifacts and organizational controls.
 
-## D.5 How Would You Use the Three AI Governance Frameworks Together?
+## C.5 How Would You Use the Three AI Governance Frameworks Together?
 
 The EU AI Act, ISO/IEC 42001, and FINOS AI Governance Framework are not alternatives. They operate at different levels.
 
@@ -156,7 +156,7 @@ For example:
 
 The important distinction is that the method produces project-level evidence. The organization's governance function remains responsible for the broader inventory, risk classification, framework mapping, and compliance assessment.
 
-## D.6 What Documents Would a GRC Analyst Actually Produce?
+## C.6 What Documents Would a GRC Analyst Actually Produce?
 
 A GRC analyst working with Controlled Delegation would contribute to three related sets of documentation.
 
@@ -201,7 +201,7 @@ The reviewer needs evidence that the work can be examined and challenged. Exampl
 
 The method directly supports the second and third sets. The first belongs to the organization's broader governance arrangements, although the project artifacts can provide useful inputs.
 
-## D.7 How Does This Connect to Traditional Credit Model Risk Management?
+## C.7 How Does This Connect to Traditional Credit Model Risk Management?
 
 Controlled Delegation also connects to established model risk management practices under Federal Reserve SR 11-7 and OSFI Guideline E-23.
 
@@ -241,7 +241,7 @@ The method does not replace SR 11-7 or OSFI E-23. It provides a practical way to
 
 **Important:** The applicability and effective dates of regulatory requirements should be checked against the current official publications. A project-level mapping should identify the applicable version and provisions rather than relying on an older summary.
 
-## D.8 A Practical Learning Approach
+## C.8 A Practical Learning Approach
 
 A reader who wants to learn Controlled Delegation and the related frameworks should follow this sequence.
 
