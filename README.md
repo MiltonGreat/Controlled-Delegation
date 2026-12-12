@@ -1,149 +1,176 @@
 # Controlled Delegation
+## An Operations Manual for AI-Assisted Risk Analysis
 
-**An Operations Manual for AI-Assisted Risk Analysis**
-
-A method for making AI-assisted analytical work accountable and reproducible — and the evidence that it works, from two public credit projects.
+**A practical method for making AI-assisted analytical work accountable, reviewable, and reproducible.**
 
 ---
 
-## What this is
+## About this guide
 
-Controlled Delegation is an eight-step method and a seventeen-artifact template package for producing analytical work that survives review. It was developed while building two credit risk projects, and both are included here as worked examples.
+Controlled Delegation is a method for conducting AI-assisted analytical work in a way that preserves human accountability and produces evidence that can withstand review.
 
-The method answers four questions a reviewer will ask:
+When an analyst uses AI to help develop code, perform analysis, or interpret results, two problems can arise:
 
-- Why did you do it this way?
-- How do you know this is correct?
-- Who approved this?
-- Can you prove what happened?
+1. **The accountability gap:** The work was done, but it is unclear who made the important decisions.
+2. **The reproduction gap:** The work was done, but another person cannot reliably reconstruct what happened or verify how the results were obtained.
 
-The manual teaches a junior analyst to answer those questions before they are asked.
+This manual presents a practical method for addressing both problems. It focuses not only on the analytical output, but also on the decisions, instructions, checks, records, and evidence behind that output.
 
-## The two projects
+The objective is straightforward: an analyst should be able to explain why the work was done a certain way, how its correctness was assessed, who was responsible for the decisions, and how the work can be independently reviewed.
 
-The method is demonstrated on two public datasets. They play different roles, and the difference is the point.
+## What is Controlled Delegation?
 
-**Lending Club — the validation-side example.** A consumer credit default model built on peer-to-peer lending data. The project is split into a developer notebook and an independent validator notebook, and it demonstrates what it looks like when the team that builds a model is separated from the team that rules on it. The separation is enforced in code, not asserted in prose.
+Controlled Delegation is a method for managing the relationship between an analyst and an AI tool during analytical work.
 
-**Fannie Mae — the development-side example.** An IFRS 9 expected credit loss framework built on mortgage data. The project walks through the full development lifecycle and demonstrates what it looks like when a single team builds a model and documents its own limitations honestly. Its strongest artifacts are the disclosures of what the model does not do.
+It is organized around:
 
-Neither project is a production model. Both use public data as a proxy for proprietary bank data. The value is the evidence, not the performance.
+- **Five commitments** that establish the discipline of the method.
+- **Three failure modes** that help identify where AI-assisted work can go wrong.
+- **Six layers of evidence** that make the work reviewable.
+- **One standard artifact:** the AI Interaction Record, which documents the interaction between the analyst and the AI tool.
 
-## The headline finding
+The method is applied through an eight-step workflow:
 
-The Lending Club project measured the cost of data leakage.
+1. Define the problem.
+2. Specify the analysis.
+3. Specify the data.
+4. Log the features.
+5. Specify the method.
+6. Pre-register the criteria.
+7. Execute the analysis.
+8. Assemble the package.
 
-| | AUC |
+The steps provide a structure for deciding what work can be delegated, what must remain under the analyst's control, what needs to be checked, and what evidence should be retained.
+
+The result is a documented **Model Analysis Package** that can be examined by another analyst, a reviewer, or a governance function.
+
+## Who is this manual for?
+
+The primary audience is the junior analyst working on a technical project that will be reviewed by someone more senior, such as a:
+
+- Governance, Risk and Compliance (GRC) lead;
+- Model risk management professional;
+- Model developer or independent validator;
+- Internal auditor or control reviewer;
+- Risk or compliance professional working with AI-assisted analysis.
+
+The manual assumes that the reader has some familiarity with analytical work. Its purpose is not to teach programming or credit modelling from the beginning. It addresses the discipline needed to make technical work defensible.
+
+## Worked examples
+
+The method is demonstrated through two credit-risk projects. They illustrate different parts of the analytical lifecycle.
+
+### 1. Lending Club — validation-side example
+
+A consumer credit default model built using peer-to-peer lending data.
+
+The project separates model development from independent validation. It demonstrates how the analyst can document the development work while preserving a distinct validation process and an independent validation opinion.
+
+The example is used to examine the eight steps from a validation perspective.
+
+### 2. Fannie Mae — development-side example
+
+An IFRS 9 expected credit loss (ECL) framework built using mortgage data.
+
+The project follows the development lifecycle, including data preparation, exploratory analysis, and PD/LGD/EAD calibration. It demonstrates how a development team can document its assumptions, analytical decisions, limitations, and supporting evidence.
+
+The two examples are not intended to teach credit modelling in isolation. They show how the Controlled Delegation method can be applied to different types of analytical work.
+
+## What the repository contains
+
+The repository is organized to make the manual useful both as a guide to read and as a practical resource during a project.
+
+| Area | Purpose |
 |---|---|
-| Developer-claimed, with leakage | 0.865 |
-| Realistic held-out, leakage removed | 0.631 |
-| **Difference** | **0.234 points (27.1%)** |
+| `docs/` | The online manual, organized into sections and appendices. |
+| `templates/` | Reusable forms and supporting templates for applying the method. |
+| `examples/` | Worked project materials and supporting evidence. |
+| `prompts/` | Prompts used in the Lending Club and Fannie Mae examples. |
+| `references/` | Regulatory and technical reference material. |
+| `diagrams/` | Visual explanations of the method and its workflow. |
+| `pdf/` | Information about the PDF edition of the manual. |
 
-Nine features recorded information that only exists after a loan is issued. A model trained on them was not predicting repayment; it was reading it back. The 0.865 was real — on data that contained the answer.
+The manual describes **17 artifacts** and **four supporting templates**. These provide a structured way to record the problem, methodology, data, features, decision criteria, execution, findings, AI interactions, and reproducibility evidence.
 
-## What's in this repository
+The artifacts are intended to work together. They are not a checklist that automatically guarantees the quality of an analysis.
 
-docs/
-controlled-delegation.md The manual (Sections 1–7, Appendices A–D)
-verification.md How to check the manual's claims
-limitations.md What the evidence does not show
+## Guide contents
 
-notebooks/
-lending-club/
-NB01_data_quality_leakage.ipynb
-NB02_model_development.ipynb
-NB03_independent_validation.ipynb
-NB04_governance_compliance.ipynb
-NB05_cross_validation.ipynb
-fannie-mae/
-NB01_data_loading_cleaning.ipynb
-NB02_eda_risk_factors.ipynb
-NB03_pdlgd_ead_calibration.ipynb
-NB04_stress_testing.ipynb
-NB05_reporting_dashboard.ipynb
-NB06_powerbi_export.ipynb
+The manual is divided into seven sections and four appendices.
 
-artifacts/
-lending-club/
-feature_inventory.csv
-temporal_audit.csv
-findings_register.csv
-findings_register_v2.csv
-data_quality_summary.json
-manifest_notebook_01.csv
-fannie-mae/
-assumptions_register.csv
-data_cleaning_documentation.txt
-findings_register.csv
-manifest_notebook_01.csv
+### Main sections
 
-templates/
-seventeen-artifacts/ The method's output in reusable form
-supporting/ The AI Interaction Record, reference card, findings register, reproducibility checklist
+1. **The Problem the Method Solves** — Introduces the accountability and reproduction gaps.
+2. **The Method, in One Page** — Presents the five commitments, three failure modes, six evidence layers, and AI Interaction Record.
+3. **How to Apply the Method** — Explains the eight-step workflow.
+4. **The Worked Example: Lending Club** — Applies the method to a consumer credit model from the validation side.
+5. **The Worked Example: Fannie Mae** — Applies the method to an IFRS 9 ECL framework from the development side.
+6. **What to Watch For** — Discusses common mistakes, failure modes, limitations, and what to do when something goes wrong.
+7. **The Evidence** — Explains how to examine the project materials and verify the manual's claims.
 
-logs/
-lending-club/
-eda_audit_trail_.log
-fannie-mae/
-ecl_audit_trail_.log
-calibration_audit_trail_*.log
+### Appendices
 
+- **Appendix A — Prompts Library:** Prompts used in the two worked examples.
+- **Appendix B — Template Package:** The 17 artifacts and four supporting templates.
+- **Appendix C — Learning Path:** Guided tours of the projects, notebook by notebook.
+- **Appendix D — Regulatory Frameworks:** Discusses connections to the EU AI Act, ISO/IEC 42001, the FINOS AI Governance Framework, and traditional credit model risk management.
 
-## How to verify the claims
+## How to use the manual
 
-This repository is built to be checked, not taken on trust. The manual makes specific claims, and the `verification.md` file gives step-by-step instructions for checking the most important ones. Three examples:
+There are three suggested reading paths.
 
-**To verify the leakage claim.** Open Lending Club NB01, Phase 5. Confirm the `KNOWN_LEAKAGE` list is declared before any correlation is computed. Open `artifacts/lending-club/feature_inventory.csv`. Confirm the nine features are marked `Leakage_Flag = YES`. Open NB02, Phase 11. Confirm the 0.865 → 0.631 delta.
+**First read — understand the method**
 
-**To verify the Fannie Mae limitation disclosure.** Open Fannie Mae NB03, Section 3. Read the paragraph beginning "The Stage 2 population is a construction, not a measurement." Confirm the standard the notebook does not meet (IFRS 9 s.5.5.9) is named, and the word "compliant" is not used.
+Read Sections 1, 2, and 3. This introduces the problems, the method, and the eight-step workflow.
 
-**To verify the audit trail.** Open any file in `artifacts/`. Confirm every row carries a `run_id` and a `notebook_version`. Open the corresponding log file in `logs/`. Confirm every significant action is timestamped.
+**Second read — see the method applied**
 
-The full set of instructions is in [`docs/verification.md`](docs/verification.md).
+Read Sections 4 and 5 alongside Section 3. Follow the Lending Club and Fannie Mae examples to see how the steps are applied in practice.
 
-## Limitations
+**Reference — use it during a project**
 
-The evidence is substantial and it has limits. They are stated in full in [`docs/limitations.md`](docs/limitations.md). The short version:
+Keep Section 2 and Appendix B available when working. Return to Section 6 when problems arise, and Section 7 when reviewing the evidence behind the work.
 
-- **Not production-compliant.** Both projects use public data as a proxy. Neither claims production compliance.
-- **Not Canadian-validated.** Both are trained on U.S. data. The Canadian applicability gap is recorded as a limitation in both projects.
-- **Not high-performing models.** The Lending Club held-out AUC is 0.631; the Fannie Mae parameters are largely assumption-based. The value is the evidence, not the performance.
-- **No independent validation for Fannie Mae.** The Fannie Mae project is development-side. Its package is the input to validation, not the output.
-- **No live monitoring.** Both projects are point-in-time analyses. The manual's claims about monitoring are method claims, not project evidence.
+## Regulatory and governance context
 
-A reader who skips this section may overestimate what the repository supports. It is here to prevent that.
+The manual discusses how the method relates to several established frameworks:
 
-## The method in one page
+- **EU AI Act**
+- **ISO/IEC 42001**
+- **FINOS AI Governance Framework**
+- **SR 11-7**
+- **OSFI Guideline E-23**
 
-For a reader who wants the method without the manual:
+These discussions are intended to help readers understand where the method's practices and artifacts may support governance, documentation, oversight, and model-risk activities.
 
-- **Five commitments.** Judgment retention, reproducibility, verification, traceability, controlled delegation.
-- **Three failure modes.** Correctness risk, provenance risk, governance risk.
-- **Six layers of evidence.** Representation integrity, judgment ownership, capability integrity, velocity, drift, assurability.
-- **One artifact.** The AI Interaction Record — seven fields, filled in at the moment of the interaction.
+They are not formal compliance mappings or attestations. Controlled Delegation is a project-level working method; it is not an organizational AI management system, a regulatory standard, or a replacement for an institution's model risk management framework.
 
-The rule: no change is merged without a complete AI Interaction Record.
+## Scope and limitations
 
-The full reference card is in [`templates/supporting/reference-card.md`](templates/supporting/reference-card.md).
+This manual is intended as a practical guide to accountable and reproducible AI-assisted analytical work.
 
-## Who this is for
+A few distinctions are important:
 
-A junior analyst who has been given a project and will have to defend it. The manual assumes technical skill and teaches the discipline that makes technical skill reviewable.
+- The worked examples are educational demonstrations, not production-bank model validation engagements.
+- The method does not guarantee that an analysis, model, or AI-generated output is correct.
+- Documenting an AI interaction does not replace checking the resulting work.
+- The method does not replace professional judgment, domain expertise, independent review, or institutional governance requirements.
+- The regulatory discussions identify relationships and potential areas of support; they do not establish compliance with any framework.
 
-A reviewer who wants to see what a complete evidence package looks like. The two projects are included so the package can be inspected, not just described.
+The analyst remains responsible for understanding, checking, and defending the work.
 
-## Reading order
+## Project status
 
-1. **The manual, Sections 1–3.** The problem, the method, how to apply it.
-2. **The worked examples, Sections 4–5.** The method applied, Lending Club then Fannie Mae.
-3. **The appendices.** The prompt library, the template package, the learning paths, the regulatory frameworks.
+This repository is being developed as a public learning and professional portfolio project.
 
-The manual is in [`docs/controlled-delegation.md`](docs/controlled-delegation.md).
+The intention is to publish the manual as a set of readable Markdown pages, supported by practical templates and worked examples. A PDF edition may also be provided.
 
-## Status
+As the repository develops, links to the completed sections, templates, notebooks, and evidence will be added here.
 
-Version 1.0 draft, November 2026. The manual is under revision. The repository structure and the two worked examples are complete; the manual's prose is being finalized.
+## Author's note
 
-## License and data
+The purpose of this project is to demonstrate a practical understanding of model risk management, analytical documentation, AI governance, and the controls needed when AI tools contribute to technical work.
 
-The manual and the notebooks are the author's work. The Lending Club and Fannie Mae datasets are public; their terms of use are their own. The repository does not redistribute the raw data. See [`docs/limitations.md`](docs/limitations.md) for the dataset provenance and the proxy caveat.
+The central idea is that using AI to accelerate analysis does not remove the need for accountability. The analyst must still understand the work, evaluate the results, retain control over important decisions, and produce evidence that another person can examine.
+
+**The method is not difficult to learn. It is difficult to practice. The manual provides the structure and tools; the analyst provides the discipline.**
