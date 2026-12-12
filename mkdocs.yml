@@ -1,0 +1,92 @@
+# Site information
+site_name: Controlled Delegation
+site_description: An Operations Manual for AI-Assisted Risk Analysis
+site_author: Repository Author
+
+# Repository information
+# Replace this placeholder with your actual GitHub repository URL.
+repo_url: https://github.com/YOUR-USERNAME/YOUR-REPOSITORY
+repo_name: YOUR-USERNAME/YOUR-REPOSITORY
+
+# Documentation directory
+docs_dir: docs
+
+# Theme
+theme:
+  name: material
+  language: en
+
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - content.code.annotate
+
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+# Navigation
+nav:
+  - Home: index.md
+  - How to Use This Manual: how-to-use-this-manual.md
+
+  - Section 1 - The Problem: 01-the-problem/index.md
+  - Section 2 - The Method: 02-the-method/index.md
+
+  - Section 3 - Applying the Method:
+      - Overview: 03-applying-the-method/index.md
+      - Step 1 - Define the Problem: 03-applying-the-method/step-01-define-the-problem.md
+      - Step 2 - Specify the Analysis: 03-applying-the-method/step-02-specify-the-analysis.md
+      - Step 3 - Specify the Data: 03-applying-the-method/step-03-specify-the-data.md
+      - Step 4 - Log the Features: 03-applying-the-method/step-04-log-the-features.md
+      - Step 5 - Specify the Method: 03-applying-the-method/step-05-specify-the-method.md
+      - Step 6 - Pre-register the Criteria: 03-applying-the-method/step-06-pre-register-criteria.md
+      - Step 7 - Execute the Analysis: 03-applying-the-method/step-07-execute-the-analysis.md
+      - Step 8 - Assemble the Package: 03-applying-the-method/step-08-assemble-the-package.md
+
+  - Section 4 - Lending Club: 04-lending-club/index.md
+  - Section 5 - Fannie Mae: 05-fannie-mae/index.md
+  - Section 6 - What to Watch For: 06-what-to-watch-for/index.md
+  - Section 7 - The Evidence: 07-the-evidence/index.md
+
+  - Appendices:
+      - Appendix A - Prompts Library: appendices/A-prompts-library/index.md
+      - Appendix B - Template Package: appendices/B-template-package/index.md
+      - Appendix C - Learning Path: appendices/C-learning-path/index.md
+      - Appendix D - Regulatory Frameworks: appendices/D-regulatory-frameworks/index.md
+
+# Markdown extensions
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+
+# Copyright notice
+copyright: Copyright &copy; 2026 - Controlled Delegation
