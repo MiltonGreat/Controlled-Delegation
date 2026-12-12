@@ -4,6 +4,21 @@
 **A practical method for making AI-assisted analytical work accountable, reviewable, and reproducible.**
 
 ---
+> ## Transparency: Use of AI
+>
+> This guide was developed with the assistance of AI tools. I used AI to help with research, organization, drafting, editing, technical
+> documentation, and critical review.
+>
+> The work grew out of my Lending Club and Fannie Mae projects. I developed the method through those practical exercises, then used AI as an
+> aid in organizing, examining, and communicating the resulting approach.
+>
+> AI assistance does not mean that AI independently produced or verified the work. I made the substantive decisions, reviewed and revised
+> the material, and remain responsible for the guide's content, claims, and limitations.
+>
+>  I believe this disclosure is important because the guide itself concerns accountable AI-assisted work.
+>
+> For a fuller explanation of how AI was used, the author's contribution, and the limitations of the development process, see
+> [TRANSPARENCY.md](TRANSPARENCY.md).
 
 ## About this guide
 
